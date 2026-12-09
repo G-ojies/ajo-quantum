@@ -25,7 +25,18 @@ pub use state::*;
 
 declare_id!("7HvM2FvGBZKjzo9tGtkV7WMhJeKkdRD772ppdUUxQuFh");
 
+/// Decode a raw 897-byte key and write its prepared (NTT) form into `out`.
+/// Kept out of line so its 2 KB of temporaries get their own stack frame.
+#[inline(never)]
+pub fn prepare_into(raw: &[u8; PK_LEN], out: &mut [u8; PREPARED_LEN]) -> Result<()> {
+    let pk = Falcon512Pubkey::<false>::try_from_slice(&raw[..]).map_err(|_| AjoqError::BadKey)?;
+    let prepared = pk.try_prepare_pubkey().map_err(|_| AjoqError::BadKey)?;
+    out.copy_from_slice(prepared.as_bytes());
+    Ok(())
+}
+
 /// Verify a 666-byte Falcon-512 signature against a prepared key stored in account data.
+#[inline(never)]
 pub fn falcon_ok(prepared: &[u8; PREPARED_LEN], msg: &[u8], sig: &[u8]) -> bool {
     let Ok(pk) = Falcon512PreparedPubkey::<false>::try_from_slice(&prepared[..]) else {
         return false;
@@ -134,9 +145,10 @@ pub mod ajo_quantum {
         if k.expected_hash != [0u8; 32] {
             require!(key_hash == k.expected_hash, AjoqError::WrongRotationKey);
         }
-        let pk = Falcon512Pubkey::<false>::try_from(&k.raw[..]).map_err(|_| AjoqError::BadKey)?;
-        let prepared = pk.try_prepare_pubkey().map_err(|_| AjoqError::BadKey)?;
-        k.prepared.copy_from_slice(prepared.as_bytes());
+        {
+            let k = &mut *k;
+            prepare_into(&k.raw, &mut k.prepared)?;
+        }
         let member = k.member;
         let msg = ajoq_msg::bind(&crate::ID.to_bytes(), &circle.to_bytes(), &member.to_bytes(), &key_hash);
         require!(falcon_ok(&k.prepared, &msg, &sig), AjoqError::BadSignature);
