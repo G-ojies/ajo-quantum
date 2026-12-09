@@ -1,0 +1,43 @@
+[package]
+name = "ajo_quantum"
+version = "0.1.0"
+description = "Rotating savings circle where every payout and every vote needs the member's Falcon-512 signature, verified on chain"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "ajo_quantum"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+[dependencies]
+anchor-lang = "=1.0.2"
+ajoq-msg = { path = "../../crates/ajoq-msg" }
+solana-falcon512 = "0.2.1"
+solana-sha256-hasher = "3.1"
+bytemuck = { version = "1", features = ["derive", "min_const_generics"] }
+
+[dev-dependencies]
+ajoq = { path = "../../crates/ajoq" }
+litesvm = "0.10.0"
+solana-message = "3"
+solana-transaction = "3"
+solana-signer = "3"
+solana-keypair = "3"
+solana-pubkey = "3"
+solana-account = "3"
+solana-clock = "3"
+solana-compute-budget-interface = "3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

@@ -54,12 +54,16 @@ pub fn claim(
 }
 
 /// A member's vote on a governance proposal (switch to post-quantum-only, rotate a key).
-pub const APPROVE_LEN: usize = 15 + 32 * 3 + 1 + 32 + 32 + 8;
+/// `target` is the member a key rotation is for (zero for other kinds) and `arg`
+/// the new key's hash (zero for other kinds).
+pub const APPROVE_LEN: usize = 15 + 32 * 3 + 1 + 32 + 32 + 32 + 8;
+#[allow(clippy::too_many_arguments)]
 pub fn approve(
     program: &Key,
     circle: &Key,
     proposal: &Key,
     kind: u8,
+    target: &Key,
     arg: &Key,
     member: &Key,
     nonce: u64,
@@ -71,6 +75,7 @@ pub fn approve(
     w.put(circle);
     w.put(proposal);
     w.put(&[kind]);
+    w.put(target);
     w.put(arg);
     w.put(member);
     w.put(&nonce.to_le_bytes());
@@ -101,7 +106,7 @@ mod tests {
         assert_eq!(&b[..13], TAG_BIND);
         let c = claim(&k, &k, &k, 3, &k, 5, 9, 11);
         assert_eq!(&c[CLAIM_LEN - 8..], &11u64.to_le_bytes());
-        let a = approve(&k, &k, &k, 1, &k, &k, 2);
+        let a = approve(&k, &k, &k, 1, &k, &k, &k, 2);
         assert_eq!(&a[APPROVE_LEN - 8..], &2u64.to_le_bytes());
     }
     #[test]
