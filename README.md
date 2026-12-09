@@ -18,6 +18,27 @@ registry planned for 2027). Ajo Quantum is a group account that is ready for tha
 
 Status: built during the Quantum Solana hackathon (9-16 Dec 2026). Devnet only, unaudited.
 
+## Live on devnet
+
+Program [`7HvM2FvGBZKjzo9tGtkV7WMhJeKkdRD772ppdUUxQuFh`](https://explorer.solana.com/address/7HvM2FvGBZKjzo9tGtkV7WMhJeKkdRD772ppdUUxQuFh?cluster=devnet)
+(SBPF v3). [`scripts/e2e-devnet.cjs`](scripts/e2e-devnet.cjs) runs a whole circle with real Falcon-512 keys;
+every transaction is listed with an explorer link in [`docs/devnet-run.json`](docs/devnet-run.json):
+
+1. Three members join and each registers a Falcon key (two chunks plus a proof of possession).
+2. Round 0: a payout with the right Ed25519 signer but a forged Falcon signature is **rejected**
+   (`BadSignature`); the real hybrid payout goes through.
+3. A 2-of-3 Falcon vote switches the circle to post-quantum only.
+4. Round 1: the payout is authorised by Falcon alone and relayed by a third party.
+5. Member 2 "loses" their Falcon key; a 2-of-3 Falcon vote approves a new key's hash; the new key is
+   bound and pays round 2.
+
+| Transaction (devnet) | Compute units | Bytes (max 1,232) |
+|---|---:|---:|
+| bind_key (prepare key + verify proof of possession) | ~415,000 | 966 |
+| claim_payout, hybrid | ~330,000 | 976 |
+| claim_payout, post-quantum only | ~320,000-330,000 | 1,008 |
+| approve (one Falcon vote) | ~320,000-330,000 | 1,000-1,032 |
+
 ## How it works
 
 | Step | Instruction | Authorised by |
@@ -33,11 +54,26 @@ Every signed message starts with its own domain tag and includes the program id 
 member has a nonce that increases with every Falcon-signed action, so a signature works exactly once,
 for one action, in one circle. Layouts: [`crates/ajoq-msg`](crates/ajoq-msg/src/lib.rs).
 
+## Build and test
+
+```sh
+scripts/build.sh                                   # v3 build for devnet + v0 build for LiteSVM
+cargo test --release                               # 15 program tests + signer/verifier cross-checks
+node scripts/deploy-v3.cjs target/deploy/ajo_quantum.so <program-keypair.json>
+NODE_PATH=<node_modules with @solana/web3.js 1.x> node scripts/e2e-devnet.cjs
+```
+
+Devnet runs Agave 4.x and only accepted the SBPF v3 build; the Agave 3.1 CLI cannot parse v3 ELF files,
+hence the small upgradeable-loader deploy script. LiteSVM 0.10 runs v0-v2, so tests load a v0 build of
+the same source.
+
 ## Layout
 
 - `programs/ajo_quantum`: the Anchor program, with LiteSVM tests using real Falcon keys and signatures.
 - `crates/ajoq-msg`: byte layouts of every signed message, shared by the program and the signer.
-- `crates/ajoq`: member tool: Falcon-512 keygen and signing (PQClean via `pqcrypto-falcon`).
+- `crates/ajoq`: member tool: Falcon-512 keygen and signing (PQClean via `pqcrypto-falcon`); `sign-bind`,
+  `sign-claim` and `sign-approve` build the exact message the program checks.
+- `scripts/`: build, v3 deploy, and the devnet end-to-end run.
 
 ## Credits
 

@@ -65,23 +65,48 @@ async function send(conn, ixs, signers, tries = 12) {
   const onchain = existing ? existing.data.subarray(BUFFER_META) : Buffer.alloc(so.length);
   console.log('buffer', buffer.publicKey.toBase58(), `(${so.length} bytes)`);
 
-  // 2. Write in chunks, a few in flight at a time.
-  const offsets = [];
-  for (let o = 0; o < so.length; o += CHUNK) {
-    if (!so.subarray(o, o + CHUNK).equals(onchain.subarray(o, o + CHUNK))) offsets.push(o);
+  // 2. Write in chunks: send without waiting (one blockhash per round, ~4 tx/s so the
+  // public RPC does not rate-limit), then re-read the buffer and resend what is missing.
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let onchainNow = onchain;
+  for (let round = 1; ; round++) {
+    const todo = [];
+    for (let o = 0; o < so.length; o += CHUNK) {
+      if (!so.subarray(o, o + CHUNK).equals(onchainNow.subarray(o, o + CHUNK))) todo.push(o);
+    }
+    console.log(`round ${round}: ${todo.length} chunks to write`);
+    if (!todo.length) break;
+    if (round > 15) throw new Error('buffer still incomplete after 15 rounds; rerun to resume');
+    let { blockhash } = await conn.getLatestBlockhash('confirmed');
+    for (let n = 0; n < todo.length; n++) {
+      const o = todo[n];
+      if (n && n % 100 === 0) ({ blockhash } = await conn.getLatestBlockhash('confirmed'));
+      const chunk = so.subarray(o, o + CHUNK);
+      const tx = new Transaction({ feePayer: payer.publicKey, recentBlockhash: blockhash }).add(price,
+        new TransactionInstruction({ programId: LOADER,
+          data: Buffer.concat([u32(1), u32(o), u64(chunk.length), chunk]), keys: [
+            { pubkey: buffer.publicKey, isSigner: false, isWritable: true },
+            { pubkey: payer.publicKey, isSigner: true, isWritable: false },
+          ] }));
+      tx.sign(payer);
+      try {
+        await conn.sendRawTransaction(tx.serialize(), { skipPreflight: true, maxRetries: 3 });
+      } catch (e) {
+        await sleep(2000);
+      }
+      await sleep(250);
+    }
+    await sleep(15000);
+    for (let t = 0; ; t++) {
+      try {
+        onchainNow = (await conn.getAccountInfo(buffer.publicKey, 'confirmed')).data.subarray(BUFFER_META);
+        break;
+      } catch (e) {
+        if (t > 10) throw e;
+        await sleep(3000);
+      }
+    }
   }
-  console.log(`${offsets.length} chunks to write`);
-  let done = 0;
-  const write = async o => {
-    const chunk = so.subarray(o, o + CHUNK);
-    await send(conn, [new TransactionInstruction({ programId: LOADER,
-      data: Buffer.concat([u32(1), u32(o), u64(chunk.length), chunk]), keys: [
-        { pubkey: buffer.publicKey, isSigner: false, isWritable: true },
-        { pubkey: payer.publicKey, isSigner: true, isWritable: false },
-      ] })], [payer]);
-    if (++done % 50 === 0) console.log(`written ${done}/${offsets.length}`);
-  };
-  for (let i = 0; i < offsets.length; i += 8) await Promise.all(offsets.slice(i, i + 8).map(write));
 
   // 3. Program account + deploy.
   const [programData] = PublicKey.findProgramAddressSync([program.publicKey.toBuffer()], LOADER);
