@@ -83,7 +83,11 @@ impl Fx {
     pub fn new(n: usize, threshold: u8) -> Self {
         let pid = ajo_quantum::id();
         let mut svm = LiteSVM::new();
-        svm.add_program(pid, include_bytes!("../../../../target/deploy/ajo_quantum.so")).unwrap();
+        // LiteSVM 0.10 runs SBPF v0-v2, so tests load the v0 build of the same source
+        // (scripts/build.sh); devnet gets the v3 build in target/deploy.
+        let so = std::fs::read(concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/deploy-test/ajo_quantum.so"))
+            .expect("run scripts/build.sh first");
+        svm.add_program(pid, &so).unwrap();
         let mut clock: Clock = svm.get_sysvar();
         clock.slot = SLOT;
         svm.set_sysvar(&clock);

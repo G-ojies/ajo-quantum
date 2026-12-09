@@ -6,3 +6,4 @@ private/
 keys/
 test-ledger/
 .anchor/
+target/deploy/*-buffer.json
