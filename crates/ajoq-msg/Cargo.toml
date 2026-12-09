@@ -1,0 +1,8 @@
+[package]
+name = "ajoq-msg"
+version = "0.1.0"
+edition = "2021"
+description = "Byte layouts of every message an Ajo Quantum member signs with Falcon-512. Shared by the program and the signer so they cannot drift."
+license = "MIT"
+
+[dependencies]

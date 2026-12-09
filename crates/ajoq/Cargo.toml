@@ -1,0 +1,22 @@
+[package]
+name = "ajoq"
+version = "0.1.0"
+edition = "2021"
+description = "Ajo Quantum member tool: Falcon-512 key generation and signing (PQClean via pqcrypto-falcon)"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "ajoq"
+path = "src/main.rs"
+
+[dependencies]
+ajoq-msg = { path = "../ajoq-msg" }
+pqcrypto-falcon = "0.4"
+pqcrypto-traits = "0.3"
+sha2 = "0.10"
+
+[dev-dependencies]
+solana-falcon512 = "0.2.1"
