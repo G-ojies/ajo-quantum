@@ -1,159 +1,159 @@
 {
   "program": "7HvM2FvGBZKjzo9tGtkV7WMhJeKkdRD772ppdUUxQuFh",
-  "circle": "AeKygYStSAyUzCnt5RgFWxdcKTE97QsV39AgzxyarqAs",
+  "circle": "EkqV9EXkeBgXyKaHJ9dqMPwZn4y8aRSB8EFeYHanUYWS",
   "members": [
-    "Fgfj1DXgYyrPQXeuNBdmxYQeYnHhWsftUQh7WsNGQm1B",
-    "DxxhxkPQNvi1qeeSNcPSBZUfx8LgyBPzHS1kC2sheje5",
-    "8NiE3U7PBMGeff63yx63xS4xBJ3dNZFS8xACLUSwTP1P"
+    "NDeV8fduLWRz3KhC4s6gZhaethuaXc1FUwoAavigdyr",
+    "G2Ra1DdTW6NayTccBzTDVzj8dHE87jtXGNmATtpeNSg4",
+    "4us4PukWZqT1gTxS7KuG45SWtQzjhPJDSjLR22LRhZPq"
   ],
-  "run_at": "2026-12-09T21:01:44.865Z",
+  "run_at": "2026-12-10T08:37:36.661Z",
   "steps": [
     {
       "step": "fund members",
-      "signature": "33mfLyckxX6nHNzF3LfzMU3Fk9tMPdEJ9sNc3cPuzawPMvTHpKH8wNNPU1eirtv4gAbJGUYi1TkqafrDqy2T2sae",
+      "signature": "4DMjcqFFUPH3NEnRYN59acoVozzrBjFtnpoHxYvTAGvYrW22PzwKUyz121RvtSywEcQFaQGmZz8dwAtF6vvjXMY8",
       "compute_units": 750,
       "bytes": 365,
-      "explorer": "https://explorer.solana.com/tx/33mfLyckxX6nHNzF3LfzMU3Fk9tMPdEJ9sNc3cPuzawPMvTHpKH8wNNPU1eirtv4gAbJGUYi1TkqafrDqy2T2sae?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4DMjcqFFUPH3NEnRYN59acoVozzrBjFtnpoHxYvTAGvYrW22PzwKUyz121RvtSywEcQFaQGmZz8dwAtF6vvjXMY8?cluster=devnet"
     },
     {
       "step": "create_circle (3 members, threshold 2)",
-      "signature": "5B9Zz4nieufbr4nBZWqX8GKD7RsDvSxxX9er65qtLpFsxfjgdAu8gX6MS8gRXZDKWiBMCuuMnU2hsi4SgYkhcBjC",
-      "compute_units": 13492,
+      "signature": "97RabhK8Nr4aWfgfoi6BTBzj9rrLyXAt7yVytfoiSrrDTGUcTr813BC7ZSxsXw3dxVJT1fN25sLd7XdDytxubph",
+      "compute_units": 7492,
       "bytes": 314,
-      "explorer": "https://explorer.solana.com/tx/5B9Zz4nieufbr4nBZWqX8GKD7RsDvSxxX9er65qtLpFsxfjgdAu8gX6MS8gRXZDKWiBMCuuMnU2hsi4SgYkhcBjC?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/97RabhK8Nr4aWfgfoi6BTBzj9rrLyXAt7yVytfoiSrrDTGUcTr813BC7ZSxsXw3dxVJT1fN25sLd7XdDytxubph?cluster=devnet"
     },
     {
       "step": "join m0",
-      "signature": "25Dj2kjuNNCPcUYoW3UXJUe8Mj7pYT7gfneRAN8V1rkN1K7qZQs8PXYzcckhnJcoK8k8LmnXNRnQPzHabwc9QcMR",
+      "signature": "4nwtHHLRj36rr2aXQ5yt3weibuU3ZEN6qFMwHDYtim3DJhpab6qJKWehTKsdjwsHN125S68SxW5NfVWjv85hyZGY",
       "compute_units": 3037,
       "bytes": 263,
-      "explorer": "https://explorer.solana.com/tx/25Dj2kjuNNCPcUYoW3UXJUe8Mj7pYT7gfneRAN8V1rkN1K7qZQs8PXYzcckhnJcoK8k8LmnXNRnQPzHabwc9QcMR?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4nwtHHLRj36rr2aXQ5yt3weibuU3ZEN6qFMwHDYtim3DJhpab6qJKWehTKsdjwsHN125S68SxW5NfVWjv85hyZGY?cluster=devnet"
     },
     {
       "step": "join m1",
-      "signature": "41ro6PPx1uMF3pSskwq5uon57HyxgpsWqtc47v8Ne5Tpy7duhM37ov8GbrsAVXpHJdQwkbNJsq2gZQ723buasBpV",
+      "signature": "2AyX3bV8n2eChukAJBnqH4FHttGRH7QJ182U4roLNWibyNxFW7QJJh3dUZMoPzSysJ9KNsti35sHenToqLHNap1s",
       "compute_units": 3195,
       "bytes": 263,
-      "explorer": "https://explorer.solana.com/tx/41ro6PPx1uMF3pSskwq5uon57HyxgpsWqtc47v8Ne5Tpy7duhM37ov8GbrsAVXpHJdQwkbNJsq2gZQ723buasBpV?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2AyX3bV8n2eChukAJBnqH4FHttGRH7QJ182U4roLNWibyNxFW7QJJh3dUZMoPzSysJ9KNsti35sHenToqLHNap1s?cluster=devnet"
     },
     {
       "step": "join m2",
-      "signature": "4sTsgJB2pid1dYdsRDerEWSC9WMcdcZFUP7P4pAhXzLdikJ2E8a2rgQjdjdU6AZhPqLqooJpyZVWpWGXVRSfY4Wj",
+      "signature": "eaChyRbvLCLhFV2G4idacYAiSSTkbdnZAzcCegQ86eALKKVaecVxhifKcdfScUdA2Lm6fmapMUj31FDv3v4wPrW",
       "compute_units": 3295,
       "bytes": 263,
-      "explorer": "https://explorer.solana.com/tx/4sTsgJB2pid1dYdsRDerEWSC9WMcdcZFUP7P4pAhXzLdikJ2E8a2rgQjdjdU6AZhPqLqooJpyZVWpWGXVRSfY4Wj?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/eaChyRbvLCLhFV2G4idacYAiSSTkbdnZAzcCegQ86eALKKVaecVxhifKcdfScUdA2Lm6fmapMUj31FDv3v4wPrW?cluster=devnet"
     },
     {
       "step": "open_key m0",
-      "signature": "p81X56XLzPZNPPTdSdK9DH3QTWTjgLo2xFikJ7aKHzt6BA8v4aYy4G9MvycQFV8fB4evdWqzAbc5fEidnkcKVzH",
-      "compute_units": 7466,
+      "signature": "2CPKE2PLpvpqyFrxWLEXxuYvWw8sYznW1NPmW2nu4hKXyPkxTKz8baRFL65pzhB2WqMpt4P7kvFMhGgeFYdb6Ld9",
+      "compute_units": 13466,
       "bytes": 329,
-      "explorer": "https://explorer.solana.com/tx/p81X56XLzPZNPPTdSdK9DH3QTWTjgLo2xFikJ7aKHzt6BA8v4aYy4G9MvycQFV8fB4evdWqzAbc5fEidnkcKVzH?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2CPKE2PLpvpqyFrxWLEXxuYvWw8sYznW1NPmW2nu4hKXyPkxTKz8baRFL65pzhB2WqMpt4P7kvFMhGgeFYdb6Ld9?cluster=devnet"
     },
     {
       "step": "write_key m0 chunk 1/2",
-      "signature": "3r2FWqr9L3JYYjJyfNH8xy7mivH9uCJ1MN2pKPuSc9HScttpVxSSGb8qYw9nBx1Sm28ur4MF4W1cN2id4e8L48QA",
+      "signature": "9p8pVitMFtsYK5ZAiJT5S5dcNiDCXJ1Ju7PRN9zDeNYt3vQkjBAo21CpUFjB7wa4Xzw1FwfDRV5LajanXYSRRuj",
       "compute_units": 1671,
       "bytes": 719,
-      "explorer": "https://explorer.solana.com/tx/3r2FWqr9L3JYYjJyfNH8xy7mivH9uCJ1MN2pKPuSc9HScttpVxSSGb8qYw9nBx1Sm28ur4MF4W1cN2id4e8L48QA?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/9p8pVitMFtsYK5ZAiJT5S5dcNiDCXJ1Ju7PRN9zDeNYt3vQkjBAo21CpUFjB7wa4Xzw1FwfDRV5LajanXYSRRuj?cluster=devnet"
     },
     {
       "step": "write_key m0 chunk 2/2",
-      "signature": "skGTwEnpGqsVkfdi4CqB3PRfMmR57euCVZo1r6HWsxV9WP2dA8D5uKSMMENC9f56rAJi5X8F5n9cSncTXGRoTbU",
+      "signature": "d95cYFSk34DKoL59ng8WhJ369QFx7oyS5HaZyHBW5i51tDh5a2Rpm2ppVLzGZvEwXZkcB2mepYLAM73qLU84XFc",
       "compute_units": 1674,
       "bytes": 718,
-      "explorer": "https://explorer.solana.com/tx/skGTwEnpGqsVkfdi4CqB3PRfMmR57euCVZo1r6HWsxV9WP2dA8D5uKSMMENC9f56rAJi5X8F5n9cSncTXGRoTbU?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/d95cYFSk34DKoL59ng8WhJ369QFx7oyS5HaZyHBW5i51tDh5a2Rpm2ppVLzGZvEwXZkcB2mepYLAM73qLU84XFc?cluster=devnet"
     },
     {
       "step": "bind_key m0 (proof of possession)",
-      "signature": "5wsgwHRQVkYy5dWhW3uMZdvXeirMMWMBVbCQdqQuddXBxvqBoKvVmmaeH6QrJTduqwkgUPRLyL7awAYSJdLu7uKH",
-      "compute_units": 415292,
+      "signature": "3FXDCidPjNQdpbdS81UGjysQaPFnG39nxaQcSF3ngtmcQWVQ6D28nhwERAp6xbfcDEMvLS71WckTUD2gwPKpyeBd",
+      "compute_units": 405306,
       "bytes": 966,
-      "explorer": "https://explorer.solana.com/tx/5wsgwHRQVkYy5dWhW3uMZdvXeirMMWMBVbCQdqQuddXBxvqBoKvVmmaeH6QrJTduqwkgUPRLyL7awAYSJdLu7uKH?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3FXDCidPjNQdpbdS81UGjysQaPFnG39nxaQcSF3ngtmcQWVQ6D28nhwERAp6xbfcDEMvLS71WckTUD2gwPKpyeBd?cluster=devnet"
     },
     {
       "step": "open_key m1",
-      "signature": "3MDX3bwSmcjYzcFbRykCfnYhkAAmdohHUUKuQap882yvAK8bcqtB5pPJ74vJSuFH6B4KeSqwLiF5Y18J8Nf7HUuP",
-      "compute_units": 7471,
+      "signature": "3TeWFFXfLS2kUURr9EzwGLLdL7g6Gijpq56y2UG6FQDhwBPebLLFoygQ7zj1akEo2QrAYrqfF3KZnSs2Ugwx8Dye",
+      "compute_units": 10471,
       "bytes": 329,
-      "explorer": "https://explorer.solana.com/tx/3MDX3bwSmcjYzcFbRykCfnYhkAAmdohHUUKuQap882yvAK8bcqtB5pPJ74vJSuFH6B4KeSqwLiF5Y18J8Nf7HUuP?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3TeWFFXfLS2kUURr9EzwGLLdL7g6Gijpq56y2UG6FQDhwBPebLLFoygQ7zj1akEo2QrAYrqfF3KZnSs2Ugwx8Dye?cluster=devnet"
     },
     {
       "step": "write_key m1 chunk 1/2",
-      "signature": "44wZo9vRFGycP6CtaGTXcjrJx98iigZXYXyFuwt88cWmAKysbArzs23d6ahUGEyRGBhDkPYK4o6bX7KCiYwBzuAm",
+      "signature": "59Ugo4Bu8ewtJqhLPeyNakQHwbGjibsCJypCy4AUy5rhmBfJBVmSY8MmmWsbTkd4H1iEkWwqN9pzkJ7TVKU73ebC",
       "compute_units": 1671,
       "bytes": 719,
-      "explorer": "https://explorer.solana.com/tx/44wZo9vRFGycP6CtaGTXcjrJx98iigZXYXyFuwt88cWmAKysbArzs23d6ahUGEyRGBhDkPYK4o6bX7KCiYwBzuAm?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/59Ugo4Bu8ewtJqhLPeyNakQHwbGjibsCJypCy4AUy5rhmBfJBVmSY8MmmWsbTkd4H1iEkWwqN9pzkJ7TVKU73ebC?cluster=devnet"
     },
     {
       "step": "write_key m1 chunk 2/2",
-      "signature": "1zsmXuqTB8zKK6udcESW683pSpDxf2eRzAA4bRbg9hZeqxGeYTpdPBMc8nfDikVMt3SszBQsfLBv9efkXkUjbAT",
+      "signature": "8NKZ8aH3XGh6hZc2bvhRccHSU1cbUeZXT2VZRkVf5tFEmS2pyudvftPn3CrT89cdCEbRgew5JU8xWYC6ip1Ns3i",
       "compute_units": 1674,
       "bytes": 718,
-      "explorer": "https://explorer.solana.com/tx/1zsmXuqTB8zKK6udcESW683pSpDxf2eRzAA4bRbg9hZeqxGeYTpdPBMc8nfDikVMt3SszBQsfLBv9efkXkUjbAT?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/8NKZ8aH3XGh6hZc2bvhRccHSU1cbUeZXT2VZRkVf5tFEmS2pyudvftPn3CrT89cdCEbRgew5JU8xWYC6ip1Ns3i?cluster=devnet"
     },
     {
       "step": "bind_key m1 (proof of possession)",
-      "signature": "4zzKLvpVwHuFVTAMSc6z4ESPWv55fmwTNuBtoku1KHXWoD4kHiQQY3Q5Nrn9AtHws65XSSnDaJvbtm118skJxfAa",
-      "compute_units": 415202,
+      "signature": "4v9gmr3qkuaD5od884e8TnmUZ9youffUokWF1MaLRQcfzRxEgZBCfx2KQkiMjLqFsaBH2qH8BYoeysyrgrCCyymX",
+      "compute_units": 414878,
       "bytes": 966,
-      "explorer": "https://explorer.solana.com/tx/4zzKLvpVwHuFVTAMSc6z4ESPWv55fmwTNuBtoku1KHXWoD4kHiQQY3Q5Nrn9AtHws65XSSnDaJvbtm118skJxfAa?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4v9gmr3qkuaD5od884e8TnmUZ9youffUokWF1MaLRQcfzRxEgZBCfx2KQkiMjLqFsaBH2qH8BYoeysyrgrCCyymX?cluster=devnet"
     },
     {
       "step": "open_key m2",
-      "signature": "5yvWTpcLLJSAuZFKrdi74doqZfN2xu56LMw5P365dHBXF5kvhYQbBSZJS4qQaoLLhuoZjmLVb8DRfzQaT51ZR7Qy",
-      "compute_units": 7476,
+      "signature": "51x5ahsqKpGnwHUD9JovR5W8rWXaSWp5mZL75VUhGBKPtYHqvUJmoefM3Dtv3kkzFss2Tz33E9BKsyqh9wSyevhU",
+      "compute_units": 8976,
       "bytes": 329,
-      "explorer": "https://explorer.solana.com/tx/5yvWTpcLLJSAuZFKrdi74doqZfN2xu56LMw5P365dHBXF5kvhYQbBSZJS4qQaoLLhuoZjmLVb8DRfzQaT51ZR7Qy?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/51x5ahsqKpGnwHUD9JovR5W8rWXaSWp5mZL75VUhGBKPtYHqvUJmoefM3Dtv3kkzFss2Tz33E9BKsyqh9wSyevhU?cluster=devnet"
     },
     {
       "step": "write_key m2 chunk 1/2",
-      "signature": "4WuEdsyaUsrqe1hscQNa3vnjBTBCeJcGBMyYvSw2koCwYDG1HWsoKociJ3RoavHfW4iAhPS6onZdGZKvWCpu7vyR",
+      "signature": "yJbuJHTyYEP7WciFBTQUsncDqmVnfCrQVTScTPd5xTCRRNURK5TBXqmhxjvRDRzt9ZiscPPo3TxJ3pPoHRXGQaT",
       "compute_units": 1671,
       "bytes": 719,
-      "explorer": "https://explorer.solana.com/tx/4WuEdsyaUsrqe1hscQNa3vnjBTBCeJcGBMyYvSw2koCwYDG1HWsoKociJ3RoavHfW4iAhPS6onZdGZKvWCpu7vyR?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/yJbuJHTyYEP7WciFBTQUsncDqmVnfCrQVTScTPd5xTCRRNURK5TBXqmhxjvRDRzt9ZiscPPo3TxJ3pPoHRXGQaT?cluster=devnet"
     },
     {
       "step": "write_key m2 chunk 2/2",
-      "signature": "3QZ18h1VLJWC5oMcGcUrPmkx5bkfNfBPdAr8ooTGYEFMzFoFJ5CkDdvBSVi1hjPSFBzM3HuJvqjK3XvT74xcqn4x",
+      "signature": "5V8PoSEqHe3H6yRogi3Wykvvcq6QuQCMtJxHojoPGP8N9mxaXxk5zTrcksF2XWixn5z9ZXyUqMoiRK8cRFqHtW3F",
       "compute_units": 1674,
       "bytes": 718,
-      "explorer": "https://explorer.solana.com/tx/3QZ18h1VLJWC5oMcGcUrPmkx5bkfNfBPdAr8ooTGYEFMzFoFJ5CkDdvBSVi1hjPSFBzM3HuJvqjK3XvT74xcqn4x?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5V8PoSEqHe3H6yRogi3Wykvvcq6QuQCMtJxHojoPGP8N9mxaXxk5zTrcksF2XWixn5z9ZXyUqMoiRK8cRFqHtW3F?cluster=devnet"
     },
     {
       "step": "bind_key m2 (proof of possession)",
-      "signature": "5ACXZeMaJmpzgaY3c2N8XG1ZTzmH4JAbGE5fupk6vCzqKoRngKf1SZ6A9DxwPKxGpimWbpnS1wBiVhi33yxSAgrN",
-      "compute_units": 415183,
+      "signature": "3q8vC5AYzreqVHD7p4EXuaXTnnbEQtLUB5dmeUexsodDdsytRtzS3muwecZ8weVF4Fxs6zMwyu1zdHr28aHqDJEN",
+      "compute_units": 414812,
       "bytes": 966,
-      "explorer": "https://explorer.solana.com/tx/5ACXZeMaJmpzgaY3c2N8XG1ZTzmH4JAbGE5fupk6vCzqKoRngKf1SZ6A9DxwPKxGpimWbpnS1wBiVhi33yxSAgrN?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3q8vC5AYzreqVHD7p4EXuaXTnnbEQtLUB5dmeUexsodDdsytRtzS3muwecZ8weVF4Fxs6zMwyu1zdHr28aHqDJEN?cluster=devnet"
     },
     {
       "step": "start (all 3 keys bound)",
-      "signature": "2v8BRsbNAKrzB5ttBCaXZLpux5odVDmPJE4mghWtnbgBws57wWcDavGvNMQYMSUFWr7nBeVdm2zWK9ZbhG5y7i7w",
-      "compute_units": 9035,
+      "signature": "5fWJs3ArjKadyUa88Qo6U8dkC2HRYwFF7WMrc9hHtFQ9aDg7yuwiUojnwsmUYU2o2wywGamDLVqU8X3pujip5nPC",
+      "compute_units": 19535,
       "bytes": 362,
-      "explorer": "https://explorer.solana.com/tx/2v8BRsbNAKrzB5ttBCaXZLpux5odVDmPJE4mghWtnbgBws57wWcDavGvNMQYMSUFWr7nBeVdm2zWK9ZbhG5y7i7w?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5fWJs3ArjKadyUa88Qo6U8dkC2HRYwFF7WMrc9hHtFQ9aDg7yuwiUojnwsmUYU2o2wywGamDLVqU8X3pujip5nPC?cluster=devnet"
     },
     {
       "step": "round 0: contribute m0",
-      "signature": "2hvxVJ4g4s38wMRr3FPLaykZMZtFGq5q6c4G1rgL7v1uMwvyR2cVGtxUf7i25XR6HGR94JzAiZVtzdxTzq2JqUt5",
+      "signature": "URXk9F6SKtadmvnhWmJdtXk2Ab4nC8NLokdC2QGtYTYP5V1cYiAVRCLs2VFioDhcM17HYdnQCUfdo1HXHxmEimc",
       "compute_units": 5181,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/2hvxVJ4g4s38wMRr3FPLaykZMZtFGq5q6c4G1rgL7v1uMwvyR2cVGtxUf7i25XR6HGR94JzAiZVtzdxTzq2JqUt5?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/URXk9F6SKtadmvnhWmJdtXk2Ab4nC8NLokdC2QGtYTYP5V1cYiAVRCLs2VFioDhcM17HYdnQCUfdo1HXHxmEimc?cluster=devnet"
     },
     {
       "step": "round 0: contribute m1",
-      "signature": "hQJSpfy6mD4dDGFG7UVgumj5LJR9UAByigKw9b2ztmKTUpYQ9sM8oZnpXqWpkzffg5FqWKoKLSyRJQXye2pEyrw",
+      "signature": "2uKFqge1XhCmq5V8JukyXL33vKJwvyLfwdrsEm7CHdet79eE7S8S5gC97C6FQpTB9oa4pyNPJd4tbzUGe6Cmo9BP",
       "compute_units": 5187,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/hQJSpfy6mD4dDGFG7UVgumj5LJR9UAByigKw9b2ztmKTUpYQ9sM8oZnpXqWpkzffg5FqWKoKLSyRJQXye2pEyrw?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2uKFqge1XhCmq5V8JukyXL33vKJwvyLfwdrsEm7CHdet79eE7S8S5gC97C6FQpTB9oa4pyNPJd4tbzUGe6Cmo9BP?cluster=devnet"
     },
     {
       "step": "round 0: contribute m2",
-      "signature": "5fKLywXctMVNpiTJwM2g1NYi3pp73T5hSfdAL5pTkzd78qC3A51Xzm5gU25NQ4XE31ievLmKapzHkc4kqLztC1k5",
+      "signature": "2hMkpxkhQqodRQkq6aVf1mfm8j3u8cSDYnMhfmTY4SB77wC49dShEbs71MGBFPNWpRy8VkozuFiZMaK6nnsomPrU",
       "compute_units": 5193,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/5fKLywXctMVNpiTJwM2g1NYi3pp73T5hSfdAL5pTkzd78qC3A51Xzm5gU25NQ4XE31ievLmKapzHkc4kqLztC1k5?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2hMkpxkhQqodRQkq6aVf1mfm8j3u8cSDYnMhfmTY4SB77wC49dShEbs71MGBFPNWpRy8VkozuFiZMaK6nnsomPrU?cluster=devnet"
     },
     {
       "step": "round 0: payout with Ed25519 + FORGED Falcon sig",
@@ -162,143 +162,143 @@
     },
     {
       "step": "round 0: payout, hybrid (Ed25519 + Falcon)",
-      "signature": "3JHdzcG2P1x9SDapArRyFtnfaJuhK2rVQJ86taq3qezC8HfUL2b1pYivpaZCewHhsqFZaL6HANU1eqLz6uy4taHS",
-      "compute_units": 329627,
+      "signature": "5ZekoNBY3WTTVBovMFyxsPANGZKvT9Jmj97ETAoBRc6n8wNj5ngv6cQbo9ecrTqCQQ2PwioW8D8RAkBrKw8GfTor",
+      "compute_units": 325530,
       "bytes": 976,
-      "explorer": "https://explorer.solana.com/tx/3JHdzcG2P1x9SDapArRyFtnfaJuhK2rVQJ86taq3qezC8HfUL2b1pYivpaZCewHhsqFZaL6HANU1eqLz6uy4taHS?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5ZekoNBY3WTTVBovMFyxsPANGZKvT9Jmj97ETAoBRc6n8wNj5ngv6cQbo9ecrTqCQQ2PwioW8D8RAkBrKw8GfTor?cluster=devnet"
     },
     {
       "step": "propose: switch to post-quantum only",
-      "signature": "2Vm9LmKf5mRD6BwKQbLDiBWJAhyf4gA6uTECR5v2QNyZvyrBw8Kzoco4Jptsfa9WRUFifdjGz4R5s3uYrEpRdQef",
-      "compute_units": 15789,
+      "signature": "2X2vup88qGnBuxCdXZ2VTzryDnt7XA8C6AykoUxrKb9WPXB9xcJYCjshePVoDYATbqmUNLHBuWn9uAxx58iHWbZK",
+      "compute_units": 12789,
       "bytes": 394,
-      "explorer": "https://explorer.solana.com/tx/2Vm9LmKf5mRD6BwKQbLDiBWJAhyf4gA6uTECR5v2QNyZvyrBw8Kzoco4Jptsfa9WRUFifdjGz4R5s3uYrEpRdQef?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2X2vup88qGnBuxCdXZ2VTzryDnt7XA8C6AykoUxrKb9WPXB9xcJYCjshePVoDYATbqmUNLHBuWn9uAxx58iHWbZK?cluster=devnet"
     },
     {
       "step": "approve m0 (Falcon + Ed25519)",
-      "signature": "3wgkpJYVtXcVmuAZbqJZFtMh7b3ujmeTa9jQTfxkxE3hBiB51iocZ6n5sRrNhv5TJ6YW9zzxarrCrVYzvQfqyKb7",
-      "compute_units": 329452,
+      "signature": "4g5EtFqV1AsbtLtSbjeybNBayrJ55HYkutGZkjopJLHDnxuu3R2kRKrrZQUn6SYCpym9PxUTkjeMfcFSptqmdYqk",
+      "compute_units": 335411,
       "bytes": 1000,
-      "explorer": "https://explorer.solana.com/tx/3wgkpJYVtXcVmuAZbqJZFtMh7b3ujmeTa9jQTfxkxE3hBiB51iocZ6n5sRrNhv5TJ6YW9zzxarrCrVYzvQfqyKb7?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4g5EtFqV1AsbtLtSbjeybNBayrJ55HYkutGZkjopJLHDnxuu3R2kRKrrZQUn6SYCpym9PxUTkjeMfcFSptqmdYqk?cluster=devnet"
     },
     {
       "step": "approve m1 (Falcon + Ed25519)",
-      "signature": "4CVPJySkkvrAbnxfuAg2oohFybSjHhyosRswDTtfpDnNczH7BvPb7CmYDYYbsfNf2b36C5RR3GKp5twnXyEVr6bT",
-      "compute_units": 319269,
+      "signature": "5E9zvyNqkD1Fd4SRsAuUUFEd8rVMTMpjantWrtc3D3C5r8BarqFgWWQqkikRs2kLxXZfXk42TXuSXii3H2mToHPy",
+      "compute_units": 331995,
       "bytes": 1000,
-      "explorer": "https://explorer.solana.com/tx/4CVPJySkkvrAbnxfuAg2oohFybSjHhyosRswDTtfpDnNczH7BvPb7CmYDYYbsfNf2b36C5RR3GKp5twnXyEVr6bT?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5E9zvyNqkD1Fd4SRsAuUUFEd8rVMTMpjantWrtc3D3C5r8BarqFgWWQqkikRs2kLxXZfXk42TXuSXii3H2mToHPy?cluster=devnet"
     },
     {
       "step": "execute: circle is now post-quantum only",
-      "signature": "4QLct6PbPSCnZ1gpoLArBVVnCttsVPZh2nxNmMWdaXAdV7xL4uzab8y2Jf9MQUfCvpEgKfar5z5ve39KZpVKH5MK",
+      "signature": "2ikSUiF9AEgPWCxdipbmGfMHjwQaJ4sBBwRgLqVBn9nXeamZbug5w1SERinoD7rMCYB2r5oayhFH4eoogCSweA8g",
       "compute_units": 4837,
       "bytes": 295,
-      "explorer": "https://explorer.solana.com/tx/4QLct6PbPSCnZ1gpoLArBVVnCttsVPZh2nxNmMWdaXAdV7xL4uzab8y2Jf9MQUfCvpEgKfar5z5ve39KZpVKH5MK?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2ikSUiF9AEgPWCxdipbmGfMHjwQaJ4sBBwRgLqVBn9nXeamZbug5w1SERinoD7rMCYB2r5oayhFH4eoogCSweA8g?cluster=devnet"
     },
     {
       "step": "round 1: contribute m0",
-      "signature": "57zY6V1Cb2Z7RziBeauw77PiNMKZbERqoTjAwx2NVX2cYvGwqF4XVbg8s4yoB385wPWjLvJyAyBqnfQodVzebE9d",
+      "signature": "3ieu3X53gQpx6SE4EbbjuzaDSNzg8aciQobEx4wXv5Y3AaWEVSRh9T3hKejc3mjsKv1rXkUcL5p1w8CoHYvGiYu",
       "compute_units": 5180,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/57zY6V1Cb2Z7RziBeauw77PiNMKZbERqoTjAwx2NVX2cYvGwqF4XVbg8s4yoB385wPWjLvJyAyBqnfQodVzebE9d?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3ieu3X53gQpx6SE4EbbjuzaDSNzg8aciQobEx4wXv5Y3AaWEVSRh9T3hKejc3mjsKv1rXkUcL5p1w8CoHYvGiYu?cluster=devnet"
     },
     {
       "step": "round 1: contribute m1",
-      "signature": "4xp44WZF7vqRq2scxe76Ym46DwAdA8E2UzhK8v7V84qcVo6HDYH4XKJheq33KkufMz2W2sAptf2RANE5qx4XKRFd",
+      "signature": "4qJtouDAwMVgJKXhm24qmvryfScxWHsvF7yhoeNPsnTpcd7L98xSqMqriESeHqZaLKecKRLuxGH7pNdafFXhKBzj",
       "compute_units": 5186,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/4xp44WZF7vqRq2scxe76Ym46DwAdA8E2UzhK8v7V84qcVo6HDYH4XKJheq33KkufMz2W2sAptf2RANE5qx4XKRFd?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4qJtouDAwMVgJKXhm24qmvryfScxWHsvF7yhoeNPsnTpcd7L98xSqMqriESeHqZaLKecKRLuxGH7pNdafFXhKBzj?cluster=devnet"
     },
     {
       "step": "round 1: contribute m2",
-      "signature": "ZS7L89VbeWCAFVKcRuhxouGXd2MadSccRZfHzYSpg2EiQHGC1pvZpuwtXpwu6rpyYrPmGRKCs3ty7eqTxgK1DEb",
+      "signature": "57zgjuH2wyfk4WX72PpwibiTiwi3cpYbvzaCPRFmuZ2UAcfD1e1WVEaRKofpjkLqGt5QQm8TLusG8LWCKptWJmMy",
       "compute_units": 5192,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/ZS7L89VbeWCAFVKcRuhxouGXd2MadSccRZfHzYSpg2EiQHGC1pvZpuwtXpwu6rpyYrPmGRKCs3ty7eqTxgK1DEb?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/57zgjuH2wyfk4WX72PpwibiTiwi3cpYbvzaCPRFmuZ2UAcfD1e1WVEaRKofpjkLqGt5QQm8TLusG8LWCKptWJmMy?cluster=devnet"
     },
     {
       "step": "round 1: payout, Falcon ONLY, relayed by a stranger",
-      "signature": "4mQ3Lctdba8o88aPrb2uUU42NU476AGxuphPxq2jx8CyHJC5uHMCKd3hWmLm7GQPkqudsaGuNXoSdCz8yAZjAMJT",
-      "compute_units": 329905,
+      "signature": "3JYvTNQvtZiDXbeF119bGKmRmQgKcT6anjb8S7Jekw5DnY4BKc7VM2mD9RjYxW9kLdy4vwkZFPVUa9bZ1shg3d46",
+      "compute_units": 333089,
       "bytes": 1008,
-      "explorer": "https://explorer.solana.com/tx/4mQ3Lctdba8o88aPrb2uUU42NU476AGxuphPxq2jx8CyHJC5uHMCKd3hWmLm7GQPkqudsaGuNXoSdCz8yAZjAMJT?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3JYvTNQvtZiDXbeF119bGKmRmQgKcT6anjb8S7Jekw5DnY4BKc7VM2mD9RjYxW9kLdy4vwkZFPVUa9bZ1shg3d46?cluster=devnet"
     },
     {
       "step": "propose: replace m2 lost Falcon key",
-      "signature": "4TN2wjMuqST2nM2FzL1dGJ8damVkU9RrK5WoZovZnfVwdHP33YD4XhbyEZLtT45Djd7bVcfZAuJv8REeGnxDJJcg",
-      "compute_units": 17305,
+      "signature": "24yxNpyWEq9TfgSTT2cq3dwyq77G1pJ1ThdShcVaz7GEydnSG7REiVPvYkSzFrk8MqPwbaQKdUsiUr2xMqR1BwJ8",
+      "compute_units": 9805,
       "bytes": 394,
-      "explorer": "https://explorer.solana.com/tx/4TN2wjMuqST2nM2FzL1dGJ8damVkU9RrK5WoZovZnfVwdHP33YD4XhbyEZLtT45Djd7bVcfZAuJv8REeGnxDJJcg?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/24yxNpyWEq9TfgSTT2cq3dwyq77G1pJ1ThdShcVaz7GEydnSG7REiVPvYkSzFrk8MqPwbaQKdUsiUr2xMqR1BwJ8?cluster=devnet"
     },
     {
       "step": "approve m0 (Falcon only)",
-      "signature": "44Z55fw7v7YgmCTD6YzqQ5KTDviAjWgL3nJLxjR7gJq9YQxny5YPw4p8xRSpP8eApKptAcAMt7joCa9pz9WUAbC4",
-      "compute_units": 329626,
+      "signature": "2kHcb2a2eoJGLnYYLBh618hWB1phzPg8TetJbeGAmub1t2CMDv8BxcKZWKCsy4dkk68dnG8BkhjYK7RPPbxdGFRk",
+      "compute_units": 335220,
       "bytes": 1032,
-      "explorer": "https://explorer.solana.com/tx/44Z55fw7v7YgmCTD6YzqQ5KTDviAjWgL3nJLxjR7gJq9YQxny5YPw4p8xRSpP8eApKptAcAMt7joCa9pz9WUAbC4?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2kHcb2a2eoJGLnYYLBh618hWB1phzPg8TetJbeGAmub1t2CMDv8BxcKZWKCsy4dkk68dnG8BkhjYK7RPPbxdGFRk?cluster=devnet"
     },
     {
       "step": "approve m1 (Falcon only)",
-      "signature": "4W7L5EY4QYx4BZFh7HExkvGV44pm8C98T1BPZk3mfsDTTVZbU8efT9nKFF8m2fGEd7bZ9EuFe1zaVov7boV5DeHT",
-      "compute_units": 329373,
+      "signature": "4gJmcTknrCKB6eDHbvW3vf7P3KzpYDco9HY3cBVABocH2XFYsx4zrPoW4fGdmExsinxb7Hqjt8T37E4HwCHcEpGJ",
+      "compute_units": 322415,
       "bytes": 1032,
-      "explorer": "https://explorer.solana.com/tx/4W7L5EY4QYx4BZFh7HExkvGV44pm8C98T1BPZk3mfsDTTVZbU8efT9nKFF8m2fGEd7bZ9EuFe1zaVov7boV5DeHT?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4gJmcTknrCKB6eDHbvW3vf7P3KzpYDco9HY3cBVABocH2XFYsx4zrPoW4fGdmExsinxb7Hqjt8T37E4HwCHcEpGJ?cluster=devnet"
     },
     {
       "step": "execute: m2 key reset to the voted hash",
-      "signature": "4whUkEJDXTD8iQHmd1erStLkEY4cTNWB2AhevB5aVhBbMMv2sXGvTLfHi3yu4r2EVyfXeCrmoDA7PBdK2YJZQmFt",
-      "compute_units": 6796,
+      "signature": "4Tci9kQGq1P5JicxoNASbMF8f5pYDnhAu4QBayFJT7rD5z25mxDThPAzqDyqMTrnKMD5fdU69Hsa2X3gHN18Rvr8",
+      "compute_units": 8296,
       "bytes": 328,
-      "explorer": "https://explorer.solana.com/tx/4whUkEJDXTD8iQHmd1erStLkEY4cTNWB2AhevB5aVhBbMMv2sXGvTLfHi3yu4r2EVyfXeCrmoDA7PBdK2YJZQmFt?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4Tci9kQGq1P5JicxoNASbMF8f5pYDnhAu4QBayFJT7rD5z25mxDThPAzqDyqMTrnKMD5fdU69Hsa2X3gHN18Rvr8?cluster=devnet"
     },
     {
       "step": "write_key m2 chunk 1/2",
-      "signature": "4ihQ5GsJznc6qZXhRLcsxzw2WZ24K9hhJxX5U1iHJqQwL33aSshsV1rSRCjaGAEwA9Dr913gssTjiPvL3eZvchLD",
+      "signature": "3pdSPrvVPjqZRMiQduqn4DdmrCZvQvcoiM61BBgvUpWyP85y8gQjN6UgGxtMcR4BjcH81TxUeQ3fhpB1YUtDL6iv",
       "compute_units": 1651,
       "bytes": 719,
-      "explorer": "https://explorer.solana.com/tx/4ihQ5GsJznc6qZXhRLcsxzw2WZ24K9hhJxX5U1iHJqQwL33aSshsV1rSRCjaGAEwA9Dr913gssTjiPvL3eZvchLD?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3pdSPrvVPjqZRMiQduqn4DdmrCZvQvcoiM61BBgvUpWyP85y8gQjN6UgGxtMcR4BjcH81TxUeQ3fhpB1YUtDL6iv?cluster=devnet"
     },
     {
       "step": "write_key m2 chunk 2/2",
-      "signature": "5kZGcfRtZWYpvF1qvr3oHagaGmYZ8K4hyEFLSEWqvhusYuvypcyxXnALjZZFQoJNJ9mpqJnc5qZKDgaSojQrv3a8",
+      "signature": "5kXGbGNDD2HkT4L2rUDMHPUay8mU79rSGqbbiTDuDGrG1oQ9CVDAYTbFMtKwTmXnpZZc2kVTVFt8oTbb18C6mZWm",
       "compute_units": 1654,
       "bytes": 718,
-      "explorer": "https://explorer.solana.com/tx/5kZGcfRtZWYpvF1qvr3oHagaGmYZ8K4hyEFLSEWqvhusYuvypcyxXnALjZZFQoJNJ9mpqJnc5qZKDgaSojQrv3a8?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5kXGbGNDD2HkT4L2rUDMHPUay8mU79rSGqbbiTDuDGrG1oQ9CVDAYTbFMtKwTmXnpZZc2kVTVFt8oTbb18C6mZWm?cluster=devnet"
     },
     {
       "step": "bind_key m2 (proof of possession)",
-      "signature": "qsenyNT5UW2QEqwV7mEarnsFw2WaDK6K99qqEQuHWtjPsNMk1jmg13iZYpuhG1UQLEKWuQSZN9mKyzMx5P93m8u",
-      "compute_units": 415000,
+      "signature": "BXnLvjgCAzaHT1hXNwzXtbqKaRgGk2jVW17DRoMVnhsNYqDQLkXY9DaC4mxKZgW34gzYKnFyjoQkdPfvicsVDPw",
+      "compute_units": 404699,
       "bytes": 966,
-      "explorer": "https://explorer.solana.com/tx/qsenyNT5UW2QEqwV7mEarnsFw2WaDK6K99qqEQuHWtjPsNMk1jmg13iZYpuhG1UQLEKWuQSZN9mKyzMx5P93m8u?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/BXnLvjgCAzaHT1hXNwzXtbqKaRgGk2jVW17DRoMVnhsNYqDQLkXY9DaC4mxKZgW34gzYKnFyjoQkdPfvicsVDPw?cluster=devnet"
     },
     {
       "step": "round 2: contribute m0",
-      "signature": "5Lfpm6z2G2tf9sotNU3wza3ubTy94x6KPfs4Gi96iJojWBXQyMShzx4At8T2UpkKxL7z9hwjj9RVS7SVBrkgKXsN",
+      "signature": "5TP9UBvt6yJdP3x9SQxwKwTQ5idJpC4ukTq56MSxTxFUiqTxDvhgCHPS1NX5kwp2GXDc2YD6JGd23ssrtryo3bFc",
       "compute_units": 5180,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/5Lfpm6z2G2tf9sotNU3wza3ubTy94x6KPfs4Gi96iJojWBXQyMShzx4At8T2UpkKxL7z9hwjj9RVS7SVBrkgKXsN?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/5TP9UBvt6yJdP3x9SQxwKwTQ5idJpC4ukTq56MSxTxFUiqTxDvhgCHPS1NX5kwp2GXDc2YD6JGd23ssrtryo3bFc?cluster=devnet"
     },
     {
       "step": "round 2: contribute m1",
-      "signature": "4U8czefHa37psuoJSStuSiqRWTs2xbqf1WPPbGyzR7fU8yXQ3UgV15tQuAs4eL393vW8ZYM4BzCGb6FUoFvT32ZF",
+      "signature": "3QyMHxuMxFRDdVUyMVqvfajzQ3eH6jA1PFGfk53hEqRtoovnvZXxjwr443R3uC5spEUEhF5ViaTRX2dmhQoLcQHA",
       "compute_units": 5186,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/4U8czefHa37psuoJSStuSiqRWTs2xbqf1WPPbGyzR7fU8yXQ3UgV15tQuAs4eL393vW8ZYM4BzCGb6FUoFvT32ZF?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/3QyMHxuMxFRDdVUyMVqvfajzQ3eH6jA1PFGfk53hEqRtoovnvZXxjwr443R3uC5spEUEhF5ViaTRX2dmhQoLcQHA?cluster=devnet"
     },
     {
       "step": "round 2: contribute m2",
-      "signature": "5aqRZAzWMXmJt98Tmn8RTtrZNyQU4JUdg1czE5qZbvLWAVXHXboAgRpHqv8xsAjzCsqX5mmewf9tsCqL7wgHXhX6",
+      "signature": "2UznDDHyyykS64sTCCJk1hxNAcjhsH9qegsSChU5XDkqKrd2EThFQesmUYQQLC3kDPJs92BhFJAnopFAiuXdbXXq",
       "compute_units": 5192,
       "bytes": 296,
-      "explorer": "https://explorer.solana.com/tx/5aqRZAzWMXmJt98Tmn8RTtrZNyQU4JUdg1czE5qZbvLWAVXHXboAgRpHqv8xsAjzCsqX5mmewf9tsCqL7wgHXhX6?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/2UznDDHyyykS64sTCCJk1hxNAcjhsH9qegsSChU5XDkqKrd2EThFQesmUYQQLC3kDPJs92BhFJAnopFAiuXdbXXq?cluster=devnet"
     },
     {
       "step": "round 2: payout with m2 NEW key, Falcon only",
-      "signature": "2sqqNNsrjPMXFMV8tyYXzm1pbgBCLgmhLe8Yuf8o25Q1qaVhqA6uvJBCcVEiP4SC9RzACDXPqrMhgs9mWbsLqWm8",
-      "compute_units": 319721,
+      "signature": "4RcgonQBRmMxCgd4i2yM7Fbxw9QQ3hiKncDSvoJd8EtFcZMmysmFH3TN6Yd5wy7LJTksdGvSHked4ukFUHUfC5qV",
+      "compute_units": 331291,
       "bytes": 1008,
-      "explorer": "https://explorer.solana.com/tx/2sqqNNsrjPMXFMV8tyYXzm1pbgBCLgmhLe8Yuf8o25Q1qaVhqA6uvJBCcVEiP4SC9RzACDXPqrMhgs9mWbsLqWm8?cluster=devnet"
+      "explorer": "https://explorer.solana.com/tx/4RcgonQBRmMxCgd4i2yM7Fbxw9QQ3hiKncDSvoJd8EtFcZMmysmFH3TN6Yd5wy7LJTksdGvSHked4ukFUHUfC5qV?cluster=devnet"
     }
   ]
 }
