@@ -16,6 +16,8 @@ registry planned for 2027). Ajo Quantum is a group account that is ready for tha
   names the new key's hash. Only that exact key can be bound afterwards.
 - **No private key holds the pot.** The pot is the circle account itself, a program address.
 
+**Demo video (2:18):** https://youtu.be/J2ZNHE6EJcw · **Circle viewer:** https://g-ojies.github.io/ajo-quantum/
+
 Status: built during the Quantum Solana hackathon (9-16 Dec 2026). Devnet only, unaudited.
 
 ## Live on devnet
