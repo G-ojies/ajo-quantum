@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajo Quantum: circle viewer (devnet)</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --line: #262b36; --text: #e6e8ee; --muted: #8b93a7;
+    --ok: #3ecf8e; --warn: #f5b84b; --bad: #f06a6a; --accent: #8ab4ff;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 32px 0 12px; font-weight: 600; }
+  p.lede { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; }
+  input, select, button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 12px; font: inherit; font-size: 14px;
+  }
+  input { flex: 1; min-width: 280px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+  button { cursor: pointer; background: #22314d; border-color: #2f4670; }
+  button:hover { background: #2a3c5f; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .tile .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .tile .v { font-size: 20px; font-weight: 600; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.ok { background: rgba(62,207,142,.15); color: var(--ok); }
+  .pill.warn { background: rgba(245,184,75,.15); color: var(--warn); }
+  .pill.bad { background: rgba(240,106,106,.15); color: var(--bad); }
+  .pill.dim { background: #222733; color: var(--muted); }
+  .mode { display: flex; gap: 16px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 12px; }
+  .mode .big { font-size: 18px; font-weight: 600; }
+  .mode .sub { color: var(--muted); font-size: 14px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  #status { color: var(--muted); font-size: 13px; margin-top: 8px; min-height: 20px; }
+  #status.err { color: var(--bad); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ajo Quantum</h1>
+  <p class="lede">A rotating savings circle on Solana where every payout and vote is also signed with
+    Falcon-512, a post-quantum signature checked on chain. This page reads a circle straight from
+    devnet: who is in it, whose Falcon key is bound, and whether the circle has switched to
+    post-quantum only.</p>
+
+  <div class="bar">
+    <select id="pick" aria-label="Circles on devnet"><option value="">Circles on devnet…</option></select>
+    <input id="addr" spellcheck="false" aria-label="Circle address" placeholder="Circle address">
+    <button id="go">Load</button>
+  </div>
+  <div id="status" role="status"></div>
+
+  <section id="view" class="hidden">
+    <div class="mode" id="mode"></div>
+
+    <h2>Circle</h2>
+    <div class="grid" id="tiles"></div>
+
+    <h2>Members</h2>
+    <table>
+      <thead><tr><th>#</th><th>Member</th><th>Falcon key</th><th>Key hash</th><th class="num">Signed actions</th><th>This round</th></tr></thead>
+      <tbody id="members"></tbody>
+    </table>
+
+    <h2>Proposals</h2>
+    <table>
+      <thead><tr><th>#</th><th>Kind</th><th>Target</th><th class="num">Approvals</th><th>State</th></tr></thead>
+      <tbody id="props"></tbody>
+    </table>
+  </section>
+
+  <section id="runsec" class="hidden">
+    <h2>Recorded end-to-end run</h2>
+    <p class="lede" id="runlede"></p>
+    <table>
+      <thead><tr><th>Step</th><th class="num">Compute units</th><th class="num">Bytes</th><th>Tx</th></tr></thead>
+      <tbody id="run"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    Program <a class="mono" id="proglink" target="_blank" rel="noopener"></a> on devnet.
+    Read-only: this page never asks for a wallet.
+  </footer>
+</main>
+
+<script>
+const PROGRAM = "7HvM2FvGBZKjzo9tGtkV7WMhJeKkdRD772ppdUUxQuFh";
+const RPC = "https://api.devnet.solana.com";
+const DISC = {
+  Circle:    [27, 59, 8, 117, 62, 199, 222, 252],
+  MemberKey: [79, 8, 101, 180, 28, 233, 78, 110],
+  Proposal:  [26, 94, 189, 187, 116, 136, 53, 33],
+};
+// MemberKey field offsets (8-byte discriminator + repr(C) layout in state.rs)
+const MK = { bound: 8 + 1921, circle: 8 + 1928, member: 8 + 1960, keyHash: 8 + 1992,
+             expected: 8 + 2024, nonce: 8 + 2056, written: 8 + 2064 };
+const MK_SLICE = { offset: MK.bound, length: MK.written + 2 - MK.bound };
+
+// ---------- base58 ----------
+const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+function b58enc(bytes) {
+  let n = 0n; for (const b of bytes) n = n * 256n + BigInt(b);
+  let s = ""; while (n > 0n) { s = B58[Number(n % 58n)] + s; n /= 58n; }
+  for (const b of bytes) { if (b) break; s = "1" + s; }
+  return s;
+}
+function b58dec(s) {
+  let n = 0n;
+  for (const c of s) { const i = B58.indexOf(c); if (i < 0) throw new Error("not base58"); n = n * 58n + BigInt(i); }
+  const out = []; while (n > 0n) { out.unshift(Number(n % 256n)); n /= 256n; }
+  for (const c of s) { if (c !== "1") break; out.unshift(0); }
+  return Uint8Array.from(out);
+}
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (u) => [...u].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+// ---------- reader ----------
+class R {
+  constructor(u, o = 0) { this.u = u; this.o = o; this.dv = new DataView(u.buffer, u.byteOffset, u.byteLength); }
+  u8() { return this.u[this.o++]; }
+  u16() { const v = this.dv.getUint16(this.o, true); this.o += 2; return v; }
+  u32() { const v = this.dv.getUint32(this.o, true); this.o += 4; return v; }
+  u64() { const v = this.dv.getBigUint64(this.o, true); this.o += 8; return v; }
+  bool() { return this.u8() !== 0; }
+  key() { const k = b58enc(this.u.slice(this.o, this.o + 32)); this.o += 32; return k; }
+  bytes(n) { const b = this.u.slice(this.o, this.o + n); this.o += n; return b; }
+}
+const sameDisc = (u, d) => d.every((b, i) => u[i] === b);
+
+function decodeCircle(u) {
+  if (!sameDisc(u, DISC.Circle)) throw new Error("That account is not an Ajo Quantum circle.");
+  const r = new R(u, 8);
+  const c = { creator: r.key(), id: r.u64(), contribution: r.u64(), maxMembers: r.u8(), threshold: r.u8() };
+  const n = r.u32(); c.members = []; for (let i = 0; i < n; i++) c.members.push(r.key());
+  Object.assign(c, { started: r.bool(), finished: r.bool(), round: r.u8(), paidMask: r.u16(),
+                     pqOnly: r.bool(), proposals: r.u32(), bump: r.u8() });
+  return c;
+}
+function decodeMemberKeySlice(u) {
+  const at = (off) => off - MK_SLICE.offset;
+  const r = new R(u);
+  r.o = at(MK.bound); const bound = r.u8() !== 0;
+  r.o = at(MK.member); const member = r.key();
+  r.o = at(MK.keyHash); const keyHash = r.bytes(32);
+  const expected = r.bytes(32);
+  const nonce = r.u64(); const written = r.u16();
+  return { bound, member, keyHash, expected, nonce, written };
+}
+function decodeProposal(u) {
+  const r = new R(u, 8);
+  return { circle: r.key(), index: r.u32(), kind: r.u8(), target: r.key(), arg: r.bytes(32),
+           approvals: r.u16(), expirySlot: r.u64(), executed: r.bool() };
+}
+
+async function rpc(method, params) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const res = await fetch(RPC, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+    if (res.status === 429) { await new Promise((ok) => setTimeout(ok, 800 * (attempt + 1))); continue; }
+    const j = await res.json();
+    if (j.error) throw new Error(j.error.message);
+    return j.result;
+  }
+  throw new Error("Devnet RPC is rate limiting; try again in a moment.");
+}
+const discFilter = (d) => ({ memcmp: { offset: 0, bytes: b58enc(Uint8Array.from(d)) } });
+
+// ---------- view ----------
+const $ = (id) => document.getElementById(id);
+const sol = (lamports) => (Number(lamports) / 1e9).toLocaleString(undefined, { maximumFractionDigits: 4 }) + " SOL";
+const short = (k) => k.slice(0, 4) + "…" + k.slice(-4);
+const acct = (k) => `<a class="mono" href="https://explorer.solana.com/address/${k}?cluster=devnet" target="_blank" rel="noopener" title="${k}">${short(k)}</a>`;
+const pill = (cls, t) => `<span class="pill ${cls}">${t}</span>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function status(msg, err = false) { $("status").textContent = msg; $("status").className = err ? "err" : ""; }
+
+async function loadCircle(addr) {
+  status("Reading devnet…");
+  $("view").classList.add("hidden");
+  let key;
+  try { key = b58dec(addr.trim()); if (key.length !== 32) throw 0; }
+  catch { status("That is not a Solana address.", true); return; }
+  try {
+    const info = await rpc("getAccountInfo", [addr, { encoding: "base64", commitment: "confirmed" }]);
+    if (!info.value) { status("No account at that address on devnet.", true); return; }
+    if (info.value.owner !== PROGRAM) { status("That account is not owned by the Ajo Quantum program.", true); return; }
+    const c = decodeCircle(b64(info.value.data[0]));
+    const [mks, props] = await Promise.all([
+      rpc("getProgramAccounts", [PROGRAM, { encoding: "base64", commitment: "confirmed", dataSlice: MK_SLICE,
+        filters: [discFilter(DISC.MemberKey), { memcmp: { offset: MK.circle, bytes: addr } }] }]),
+      rpc("getProgramAccounts", [PROGRAM, { encoding: "base64", commitment: "confirmed",
+        filters: [discFilter(DISC.Proposal), { memcmp: { offset: 8, bytes: addr } }] }]),
+    ]);
+    const keys = new Map();
+    for (const a of mks) { const k = decodeMemberKeySlice(b64(a.account.data[0])); keys.set(k.member, k); }
+    render(addr, c, info.value.lamports, keys, props.map((p) => decodeProposal(b64(p.account.data[0]))));
+    history.replaceState(null, "", "#" + addr);
+    status(`Read at ${new Date().toLocaleTimeString()}.`);
+  } catch (e) { status(e.message || String(e), true); }
+}
+
+function render(addr, c, lamports, keys, props) {
+  const n = c.members.length;
+  const bound = c.members.filter((m) => keys.get(m)?.bound).length;
+  $("mode").innerHTML = c.pqOnly
+    ? `<span class="dot" style="background:var(--ok)"></span><div><div class="big">Post-quantum only</div>
+       <div class="sub">The members voted with Falcon to stop trusting Ed25519. Payouts and votes now need a valid Falcon-512 signature and nothing else, so a stolen or quantum-broken Solana key cannot move this pot.</div></div>`
+    : `<span class="dot" style="background:var(--warn)"></span><div><div class="big">Hybrid</div>
+       <div class="sub">Every payout and vote needs both the member's Solana (Ed25519) signature and their Falcon-512 signature. ${c.threshold} of ${n || c.maxMembers} Falcon votes can switch the circle to post-quantum only.</div></div>`;
+
+  const state = c.finished ? "Finished" : c.started ? `Round ${c.round + 1} of ${n}` : "Forming";
+  const tiles = [
+    ["Status", state], ["Members", `${n} / ${c.maxMembers}`], ["Falcon keys bound", `${bound} / ${n}`],
+    ["Contribution", sol(c.contribution)], [c.finished ? "Left in circle (rent)" : "Held in circle", sol(lamports)], ["Vote threshold", `${c.threshold} of ${n}`],
+  ];
+  $("tiles").innerHTML = tiles.map(([k, v]) => `<div class="tile"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")
+    + `<div class="tile"><div class="k">Circle</div><div class="v" style="font-size:15px">${acct(addr)}</div></div>`;
+
+  $("members").innerHTML = c.members.map((m, i) => {
+    const k = keys.get(m);
+    const rotating = k && k.expected.some((b) => b) && !k.bound;
+    const keyState = !k ? pill("dim", "no key yet") : k.bound ? pill("ok", "bound")
+      : rotating ? pill("warn", "rotation voted, awaiting new key") : pill("warn", `uploading ${k.written} / 897 B`);
+    const paid = c.finished ? pill("dim", "done") : !c.started ? "" :
+      (i === c.round ? pill("warn", "receives the pot") + " " : "") + ((c.paidMask >> i) & 1 ? pill("ok", "paid in") : pill("dim", "not paid"));
+    return `<tr><td>${i + 1}</td><td>${acct(m)}</td><td>${keyState}</td>
+      <td class="mono">${k && k.bound ? hex(k.keyHash).slice(0, 16) + "…" : "-"}</td>
+      <td class="num">${k ? k.nonce.toString() : "-"}</td><td>${paid}</td></tr>`;
+  }).join("") || `<tr><td colspan="6">No members yet.</td></tr>`;
+
+  props.sort((a, b) => a.index - b.index);
+  const kinds = ["Switch to post-quantum only", "Rotate a lost Falcon key"];
+  $("props").innerHTML = props.map((p) => {
+    const votes = [...Array(16)].reduce((s, _, i) => s + ((p.approvals >> i) & 1), 0);
+    return `<tr><td>${p.index}</td><td>${kinds[p.kind] ?? "?"}</td>
+      <td>${p.kind === 1 ? acct(p.target) : "whole circle"}</td>
+      <td class="num">${votes} / ${c.threshold}</td>
+      <td>${p.executed ? pill("ok", "executed") : votes >= c.threshold ? pill("warn", "passed, not executed") : pill("dim", "open")}</td></tr>`;
+  }).join("") || `<tr><td colspan="5">No proposals.</td></tr>`;
+
+  $("view").classList.remove("hidden");
+}
+
+async function listCircles() {
+  try {
+    const all = await rpc("getProgramAccounts", [PROGRAM, { encoding: "base64", commitment: "confirmed",
+      dataSlice: { offset: 0, length: 0 }, filters: [discFilter(DISC.Circle)] }]);
+    for (const a of all) {
+      const o = document.createElement("option"); o.value = a.pubkey; o.textContent = a.pubkey; $("pick").append(o);
+    }
+  } catch { /* the picker is optional */ }
+}
+
+async function loadRun() {
+  try {
+    const run = await (await fetch("devnet-run.json")).json();
+    $("runlede").innerHTML = `${run.steps.filter((x) => x.signature).length} devnet transactions, plus one forged payout the program refused, from ${esc(new Date(run.run_at).toUTCString())}, made by
+      <code>scripts/e2e-devnet.cjs</code> with real Falcon-512 keys. The circle above is
+      <a href="#${esc(run.circle)}" id="runcircle">${short(run.circle)}</a>.`;
+    $("run").innerHTML = run.steps.map((s) => `<tr><td>${esc(s.step)}</td>
+      <td class="num">${s.compute_units != null ? Number(s.compute_units).toLocaleString() : "-"}</td>
+      <td class="num">${s.bytes ?? "-"}</td>
+      <td>${s.signature ? `<a class="mono" href="${esc(s.explorer)}" target="_blank" rel="noopener">${esc(s.signature.slice(0, 8))}…</a>` : (s.rejected ? pill("ok", "rejected on chain: BadSignature") : "-")}</td></tr>`).join("");
+    $("runsec").classList.remove("hidden");
+    $("runcircle").onclick = (e) => { e.preventDefault(); $("addr").value = run.circle; loadCircle(run.circle); };
+    return run.circle;
+  } catch { return null; }
+}
+
+$("proglink").textContent = PROGRAM;
+$("proglink").href = `https://explorer.solana.com/address/${PROGRAM}?cluster=devnet`;
+$("go").onclick = () => loadCircle($("addr").value);
+$("addr").onkeydown = (e) => { if (e.key === "Enter") loadCircle($("addr").value); };
+$("pick").onchange = () => { if ($("pick").value) { $("addr").value = $("pick").value; loadCircle($("pick").value); } };
+
+(async () => {
+  const fromRun = await loadRun();
+  const start = location.hash.slice(1) || fromRun;
+  if (start) { $("addr").value = start; loadCircle(start); }
+  listCircles();
+})();
+</script>
+</body>
+</html>
