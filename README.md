@@ -39,10 +39,10 @@ every transaction is listed with an explorer link in [`docs/devnet-run.json`](do
 | claim_payout, post-quantum only | ~320,000-330,000 | 1,008 |
 | approve (one Falcon vote) | ~320,000-330,000 | 1,000-1,032 |
 
-**Circle viewer:** [`web/index.html`](web/index.html) is a single static page (no build, no wallet) that
+**Circle viewer ([live](https://g-ojies.github.io/ajo-quantum/)):** [`docs/index.html`](docs/index.html) is a single static page (no build, no wallet) that
 reads any circle straight from devnet: hybrid or post-quantum-only mode, each member's Falcon key status
-and nonce, who has paid this round, and proposals with their vote counts. Serve the folder
-(`python3 -m http.server -d web`) and it opens on the recorded run's circle.
+and nonce, who has paid this round, and proposals with their vote counts. It opens on the recorded run's
+circle; run it locally with `python3 -m http.server -d docs`.
 
 ## How it works
 
@@ -79,7 +79,7 @@ the same source.
 - `crates/ajoq`: member tool: Falcon-512 keygen and signing (PQClean via `pqcrypto-falcon`); `sign-bind`,
   `sign-claim` and `sign-approve` build the exact message the program checks.
 - `scripts/`: build, v3 deploy, and the devnet end-to-end run.
-- `web/`: read-only circle viewer for devnet.
+- `docs/`: read-only circle viewer (GitHub Pages), recorded devnet run, measurements.
 
 ## Credits
 
